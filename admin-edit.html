@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Навчальна сторінка редагування елемента каталогу: форма із заповненими значеннями фільму Spider-Man: Brand New Day.">
+    <title>Редагування: Spider-Man: Brand New Day – Каталог фільмів</title>
+    <link rel="icon" href="favicon.ico">
+</head>
+
+<body>
+    <header>
+        <p>Каталог фільмів</p>
+        <nav aria-label="Основна навігація">
+            <ul>
+                <li><a href="index.html">Каталог</a></li>
+                <li><a href="about.html">Про проєкт</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <nav aria-label="Хлібні крихти">
+            <ol>
+                <li><a href="admin.html">Адміністрування</a></li>
+                <li aria-current="page">Редагування: Spider-Man: Brand New Day</li>
+            </ol>
+        </nav>
+
+        <h1>Редагування: Spider-Man: Brand New Day</h1>
+        <p>Ця сторінка є навчальною імітацією адміністративного інтерфейсу. Поля заповнено наявними значеннями елемента.
+        </p>
+
+        <form id="item-form" action="admin-edit.html" method="get">
+            <input name="id" type="hidden" value="6">
+
+            <fieldset>
+                <legend>Основні дані</legend>
+
+                <div>
+                    <label for="item-title">Назва (обов'язкове)</label>
+                    <input id="item-title" name="title" type="text" required minlength="2" maxlength="100"
+                        value="Spider-Man: Brand New Day">
+                </div>
+
+                <div>
+                    <label for="item-code">Код каталогу (обов'язкове)</label>
+                    <input id="item-code" name="code" type="text" required pattern="(MOV|SER)-[0-9]{4}"
+                        aria-describedby="item-code-hint" value="MOV-0006">
+                    <p id="item-code-hint">Формат: MOV-0001 для фільму або SER-0001 для серіалу: префікс, дефіс і чотири
+                        цифри.</p>
+                </div>
+
+                <fieldset>
+                    <legend>Тип (обов'язкове)</legend>
+                    <input id="item-type-movie" name="type" type="radio" value="movie" required checked>
+                    <label for="item-type-movie">Фільм</label>
+                    <input id="item-type-series" name="type" type="radio" value="series">
+                    <label for="item-type-series">Серіал</label>
+                </fieldset>
+
+                <div>
+                    <label for="item-genre">Жанр (обов'язкове)</label>
+                    <select id="item-genre" name="genre" required>
+                        <option value="">Оберіть жанр</option>
+                        <option value="scifi">Фантастика</option>
+                        <option value="drama">Драма</option>
+                        <option value="action" selected>Бойовик</option>
+                        <option value="comedy">Комедія</option>
+                        <option value="thriller">Трилер</option>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Характеристики</legend>
+
+                <div>
+                    <label for="item-premiere">Дата прем'єри (обов'язкове)</label>
+                    <input id="item-premiere" name="premiereDate" type="date" required min="1895-12-28" max="2030-12-31"
+                        aria-describedby="item-premiere-hint" value="2026-07-31">
+                    <p id="item-premiere-hint">Дата від 28.12.1895 до 31.12.2030.</p>
+                </div>
+
+                <div>
+                    <label for="item-duration">Тривалість фільму, хв</label>
+                    <input id="item-duration" name="duration" type="number" min="1" max="600" step="1"
+                        aria-describedby="item-duration-hint" value="145">
+                    <p id="item-duration-hint">Для фільмів: ціле число від 1 до 600. Для серіалів залиште порожнім.</p>
+                </div>
+
+                <div>
+                    <label for="item-episodes">Кількість серій</label>
+                    <input id="item-episodes" name="episodes" type="number" min="1" max="200" step="1"
+                        aria-describedby="item-episodes-hint">
+                    <p id="item-episodes-hint">Для серіалів: ціле число від 1 до 200. Для фільмів залиште порожнім.</p>
+                </div>
+
+                <div>
+                    <label for="item-poster">Постер</label>
+                    <input id="item-poster" name="poster" type="file" accept="image/jpeg,image/webp,image/avif"
+                        aria-describedby="item-poster-hint">
+                    <p id="item-poster-hint">Поточний постер: <code>images/spider-man-brand-new-day-600.jpg</code>. Щоб
+                        замінити його, оберіть новий файл у форматі JPEG, WebP або AVIF; якщо файл не обрано, постер
+                        залишиться без змін.</p>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Опис і наявність</legend>
+
+                <div>
+                    <label for="item-plot">Короткий сюжет</label>
+                    <textarea id="item-plot" name="plot" rows="5" cols="50" maxlength="500"
+                        aria-describedby="item-plot-hint">Пітер Паркер намагається жити самотнім життям супергероя, але поява нової небезпеки змушує його знову вступити в боротьбу.</textarea>
+                    <p id="item-plot-hint">Не більше 500 символів.</p>
+                </div>
+
+                <div>
+                    <input id="item-watched" name="watched" type="checkbox" value="true" checked>
+                    <label for="item-watched">Переглянуто</label>
+                </div>
+            </fieldset>
+
+            <button type="submit">Зберегти зміни</button>
+            <button type="reset">Скасувати зміни</button>
+            <a href="admin.html">Повернутися до адміністрування</a>
+        </form>
+    </main>
+
+    <footer id="contacts">
+        <p><a href="admin.html">Адміністрування</a></p>
+        <p>Email: <a href="mailto:gumenukand2004@gmail.com">gumenukand2004@gmail.com</a></p>
+        <p>&copy; 2026 Гуменюк Андрій</p>
+        <p>Постери належать їхнім правовласникам.</p>
+    </footer>
+</body>
+
+</html>
